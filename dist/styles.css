@@ -602,3 +602,42 @@ h2 {
 .button:active, .theme-toggle:active { transform: translateY(1px) scale(0.98); }
 .entry-card:active, .project-card:active { transform: translateY(-1px) scale(0.995); }
 .project-detail-button:active, .text-link:active { opacity: 0.68; }
+
+
+/* Avatar finish & mobile header polish — v2 */
+@media (max-width: 680px) {
+  .site-header { position: relative; top: auto; }
+  .hero { padding-top: 48px; }
+}
+.portrait-card {
+  padding: 10px;
+  background: linear-gradient(150deg, #f5fbfa 0%, #e1efed 38%, #e5cbd7 100%);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: 0 26px 60px rgba(37, 65, 65, .18), 0 7px 18px rgba(37, 65, 65, .12), inset 0 1px 0 rgba(255,255,255,.8);
+}
+:root[data-theme="dark"] .portrait-card {
+  background: linear-gradient(150deg, #709a95 0%, #29443f 40%, #59434f 100%);
+  border-color: rgba(202, 237, 230, .45);
+  box-shadow: 0 25px 55px rgba(0,0,0,.4), 0 0 34px rgba(140,203,193,.12), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.portrait-card::before {
+  inset: 4px;
+  border: 1px solid rgba(255,255,255,.56);
+  border-radius: inherit;
+  z-index: 3;
+}
+.portrait-card img {
+  filter: saturate(.95) contrast(1.025);
+  box-shadow: 0 0 0 1px rgba(24,48,47,.12);
+}
+.portrait-caption {
+  z-index: 4;
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  box-shadow: 0 4px 15px rgba(0,0,0,.10);
+}
+:root[data-theme="dark"] .orbit-one { border-color: rgba(141, 218, 206, .72); }
+:root[data-theme="dark"] .orbit-two { border-color: rgba(237, 175, 201, .72); }
+@media (prefers-reduced-motion: reduce) {
+  .orbit { animation: none !important; opacity: .9 !important; }
+  .avatar-particle { animation: none !important; opacity: 0 !important; }
+}
