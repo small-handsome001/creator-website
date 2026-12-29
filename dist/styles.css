@@ -569,9 +569,9 @@ h2 {
 
 /* Avatar motion preview: subtle edge particles and slow orbit apparatus. */
 .hero-visual { isolation: isolate; }
-.orbit { z-index: 0; pointer-events: none; transform-origin: center; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+.orbit { z-index: 1; pointer-events: none; transform-origin: center; border-width: 2px; border-color: color-mix(in srgb, var(--accent) 52%, transparent); opacity: 0.9; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 28%, transparent)); animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
 .orbit-one { animation: orbit-sway-one 24s linear infinite; }
-.orbit-two { animation: orbit-sway-two 32s linear infinite; }
+.orbit-two { animation: orbit-sway-two 32s linear infinite; border-color: color-mix(in srgb, #e4a9bd 50%, transparent); filter: drop-shadow(0 0 8px color-mix(in srgb, #e4a9bd 30%, transparent)); }
 .avatar-particles { position: absolute; z-index: 1; inset: 50% auto auto 50%; width: min(390px, 88vw); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
 .avatar-particle { position: absolute; width: 5px; aspect-ratio: 1; border-radius: 999px; background: color-mix(in srgb, var(--accent) 76%, white); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 58%, transparent); opacity: 0; animation: particle-drift 5.5s ease-in-out infinite; will-change: transform, opacity; }
 .avatar-particle:nth-child(1) { left: 18%; top: 30%; width: 4px; animation-delay: -1.2s; }
