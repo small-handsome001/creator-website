@@ -703,3 +703,57 @@ h2 {
 .music-art .vinyl span { inset: 18px; border: 1px solid rgba(244,255,250,.32); box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
 .music-art .vinyl::after { inset: 43%; background: #e2a9b8; box-shadow: 0 0 0 7px #f1d5dc, 0 0 0 10px #956278, 0 0 0 12px rgba(255,255,255,.18); }
 @media (max-width: 680px) { .music-art .vinyl::before { inset: 16%; box-shadow: 0 0 0 11px rgba(224,248,239,.08), 0 0 0 22px rgba(224,248,239,.06); } .music-art .vinyl span { inset: 14px; } }
+
+
+/* Avatar orbit visibility fix: back rings plus separate front arcs. */
+.hero-visual { overflow: visible; }
+.orbit-front {
+  position: absolute;
+  z-index: 3;
+  width: 430px;
+  height: 220px;
+  top: 50%;
+  left: 50%;
+  border: 3px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform-origin: center;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 30%, transparent));
+  will-change: transform;
+}
+.orbit-front-one {
+  transform: translate(-50%, -50%) rotate(-19deg);
+  clip-path: inset(0 0 56% 0);
+  animation: orbit-front-one 24s linear infinite;
+}
+.orbit-front-two {
+  width: 520px;
+  height: 260px;
+  border-color: color-mix(in srgb, #e4a9bd 72%, transparent);
+  transform: translate(-50%, -50%) rotate(32deg);
+  clip-path: inset(54% 0 0 0);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, #e4a9bd 30%, transparent));
+  animation: orbit-front-two 32s linear infinite;
+}
+@keyframes orbit-front-one {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-19deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(-13deg) scale(1.035); }
+}
+@keyframes orbit-front-two {
+  0%, 100% { transform: translate(-50%, -50%) rotate(32deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(25deg) scale(.965); }
+}
+:root[data-theme="dark"] .orbit-front-one { border-color: rgba(141, 218, 206, .88); }
+:root[data-theme="dark"] .orbit-front-two { border-color: rgba(237, 175, 201, .88); }
+@media (max-width: 880px) {
+  .orbit-front-one { width: 360px; height: 190px; }
+  .orbit-front-two { width: 410px; height: 210px; }
+}
+@media (max-width: 680px) {
+  .orbit-front { border-width: 2px; }
+  .orbit-front-one { width: 300px; height: 150px; animation-duration: 30s; }
+  .orbit-front-two { width: 350px; height: 180px; animation-duration: 38s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-front-one, .orbit-front-two { animation: none !important; }
+}
