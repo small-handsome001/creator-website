@@ -655,3 +655,36 @@ h2 {
   clip-path: inset(54% 0 0 0);
   -webkit-clip-path: inset(54% 0 0 0);
 }
+
+
+/* Diagonal crossing arcs matching the owner's sketch. */
+.orbit-front {
+  border: 0;
+  border-radius: 50%;
+  width: 460px;
+  height: 250px;
+  mask: none;
+  -webkit-mask: none;
+  opacity: 1;
+}
+.orbit-front.orbit-one {
+  border-bottom: 3px solid color-mix(in srgb, #d993ad 72%, transparent);
+  clip-path: inset(50% 0 0 0);
+  -webkit-clip-path: inset(50% 0 0 0);
+  transform: rotate(23deg);
+  filter: drop-shadow(0 0 9px color-mix(in srgb, #d993ad 34%, transparent));
+}
+.orbit-front.orbit-two {
+  border-top: 3px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  clip-path: inset(0 0 50% 0);
+  -webkit-clip-path: inset(0 0 50% 0);
+  transform: rotate(-23deg);
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent) 34%, transparent));
+}
+:root[data-theme="dark"] .orbit-front.orbit-one { border-bottom-color: rgba(237,175,201,.9); }
+:root[data-theme="dark"] .orbit-front.orbit-two { border-top-color: rgba(141,218,206,.9); }
+@media (max-width: 680px) {
+  .orbit-front { width: 360px; height: 190px; }
+  .orbit-front.orbit-one { border-bottom-width: 2.5px; }
+  .orbit-front.orbit-two { border-top-width: 2.5px; }
+}
