@@ -449,11 +449,6 @@ h2 {
   border: 1px solid rgba(255,255,255,0.17);
   border-radius: 50%;
 }
-.music-lines { position: absolute; right: 32px; bottom: 42px; display: grid; gap: 14px; transform: rotate(-8deg); }
-.music-lines i { display: block; width: 100px; height: 2px; background: color-mix(in srgb, var(--text) 28%, transparent); }
-.music-lines i:nth-child(2) { width: 70px; }
-.music-lines i:nth-child(3) { width: 124px; }
-.music-lines i:nth-child(4) { width: 84px; }
 .music-note { position: absolute; right: 48px; top: 43px; color: color-mix(in srgb, var(--text) 62%, transparent); font-size: 74px; line-height: 1; transform: rotate(12deg); }
 .split-copy h2 { max-width: 450px; margin-bottom: 18px; }
 .split-copy > p:not(.section-kicker) { max-width: 530px; margin-bottom: 26px; color: var(--muted); font-size: 15px; }
@@ -538,7 +533,6 @@ h2 {
   .split-section { padding-top: 72px; padding-bottom: 72px; }
   .music-art { min-height: 230px; }
   .vinyl { width: 165px; height: 165px; top: 32px; left: 34px; }
-  .music-lines { right: 18px; bottom: 30px; }
   .music-note { right: 25px; top: 28px; font-size: 54px; }
   .note-row { grid-template-columns: 82px minmax(0, 1fr) 20px; gap: 10px; min-height: 82px; }
   .note-date { display: none; }
