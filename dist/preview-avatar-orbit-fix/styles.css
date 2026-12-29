@@ -644,3 +644,14 @@ h2 {
   .orbit-back { border-width: 2px; }
   .orbit-front { border-width: 2.5px; }
 }
+
+
+/* Layered front arcs: allow the rings to cross the portrait in controlled zones. */
+.orbit-front.orbit-one {
+  clip-path: inset(0 0 56% 0);
+  -webkit-clip-path: inset(0 0 56% 0);
+}
+.orbit-front.orbit-two {
+  clip-path: inset(54% 0 0 0);
+  -webkit-clip-path: inset(54% 0 0 0);
+}
