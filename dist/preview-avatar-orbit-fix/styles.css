@@ -620,3 +620,27 @@ h2 {
   .main-nav { padding-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .orbit-front { opacity: .72; } }
+
+
+/* Stronger orbit strokes, same avatar composition. */
+.orbit-back {
+  border-width: 2px;
+  opacity: .86;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 24%, transparent));
+}
+.orbit-front {
+  border-width: 3px;
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent) 32%, transparent));
+}
+.orbit-front.orbit-two {
+  border-color: color-mix(in srgb, #d993ad 58%, transparent);
+  filter: drop-shadow(0 0 9px color-mix(in srgb, #d993ad 32%, transparent));
+}
+:root[data-theme="dark"] .orbit-front { border-color: rgba(141, 218, 206, .88); }
+:root[data-theme="dark"] .orbit-front.orbit-two { border-color: rgba(237, 175, 201, .86); }
+@media (max-width: 680px) {
+  .orbit-back { border-width: 2px; }
+  .orbit-front { border-width: 2.5px; }
+}
