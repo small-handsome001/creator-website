@@ -641,3 +641,58 @@ h2 {
   .orbit { animation: none !important; opacity: .9 !important; }
   .avatar-particle { animation: none !important; opacity: 0 !important; }
 }
+
+
+/* Refined music-box / record vignette. */
+.music-art {
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.24), transparent 18%),
+    radial-gradient(circle at 84% 84%, color-mix(in srgb, var(--pink) 32%, transparent), transparent 30%),
+    linear-gradient(145deg, color-mix(in srgb, var(--pink) 72%, var(--surface-solid)), color-mix(in srgb, var(--accent-soft) 88%, var(--surface-solid)));
+}
+.music-art::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 30px;
+  right: 30px;
+  bottom: 26px;
+  height: 46px;
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 12px 12px 22px 22px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-solid) 42%, transparent), color-mix(in srgb, var(--text) 10%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 12px 25px rgba(29,57,54,.12);
+}
+.vinyl {
+  z-index: 1;
+  width: 238px;
+  height: 238px;
+  border: 8px solid rgba(29,57,54,.28);
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255,255,255,.16), transparent 18%),
+    repeating-radial-gradient(circle at center, #203b3b 0 2px, #2a4b4a 3px 4px, #1a3030 5px 8px);
+  box-shadow: 14px 18px 0 rgba(255,255,255,.18), 0 24px 42px rgba(29,57,54,.25), inset 0 0 0 2px rgba(255,255,255,.08);
+}
+.vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 12px rgba(0,0,0,.08);
+}
+.vinyl::after {
+  inset: 43%;
+  background: #f4bdca;
+  box-shadow: 0 0 0 7px #f7e2e7, 0 0 0 10px #9d667c, 0 0 16px rgba(244,189,202,.55);
+}
+.music-note {
+  z-index: 2;
+  text-shadow: 0 3px 12px rgba(29,57,54,.14);
+}
+.music-lines {
+  z-index: 2;
+  opacity: .78;
+}
