@@ -696,3 +696,10 @@ h2 {
   z-index: 2;
   opacity: .78;
 }
+
+/* Music box cleanup: restrained vinyl texture and visible rings */
+.music-art .vinyl { background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.16), transparent 18%), repeating-radial-gradient(circle at center, transparent 0 28px, rgba(210,238,230,.24) 29px 30px, transparent 31px 48px), radial-gradient(circle at 42% 36%, #314c4b 0%, #182b2c 58%, #0d1b1d 100%); border: 1px solid rgba(226,249,240,.36); box-shadow: 12px 16px 0 rgba(255,255,255,.12), 0 20px 35px rgba(29,57,54,.24), inset 0 0 0 8px rgba(0,0,0,.16); }
+.music-art .vinyl::before { content: ""; position: absolute; inset: 16%; border-radius: 50%; border: 1px solid rgba(224,248,239,.28); box-shadow: 0 0 0 16px rgba(224,248,239,.08), 0 0 0 32px rgba(224,248,239,.06); pointer-events: none; }
+.music-art .vinyl span { inset: 18px; border: 1px solid rgba(244,255,250,.32); box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.music-art .vinyl::after { inset: 43%; background: #e2a9b8; box-shadow: 0 0 0 7px #f1d5dc, 0 0 0 10px #956278, 0 0 0 12px rgba(255,255,255,.18); }
+@media (max-width: 680px) { .music-art .vinyl::before { inset: 16%; box-shadow: 0 0 0 11px rgba(224,248,239,.08), 0 0 0 22px rgba(224,248,239,.06); } .music-art .vinyl span { inset: 14px; } }
