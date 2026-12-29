@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="个人主页模板" />
+    <meta name="theme-color" content="#f3f8f6" />
+    <title>个人主页模板</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      document.documentElement.dataset.theme = localStorage.getItem("yorin-theme") || "light";
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <div class="shell nav-wrap">
+        <a class="brand" href="#home" aria-label="回到首页"><span class="brand-mark">Y</span><span data-bind="brand.alias">YORIN</span></a>
+        <nav class="main-nav" aria-label="主导航">
+          <a class="is-active" href="#home">首页</a><a href="#projects">项目</a><a href="#music">音乐</a><a href="#notes">笔记</a><a href="#about">关于</a>
+        </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换到暗色模式" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">主题</span></button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero shell" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-bind="hero.eyebrow">PERSONAL LOG / 2026</span></p>
+          <h1>你好，我是<span data-bind="brand.name">幽林</span></h1>
+          <p class="hero-lead" data-bind="hero.lead"></p>
+          <p class="hero-detail" data-bind="hero.detail"></p>
+          <div class="hero-actions"><a class="button button-primary" href="#projects">查看我的项目</a><a class="button button-quiet" href="#about">了解我在学什么</a></div>
+          <div class="hero-meta" id="hero-tags" aria-label="个人标签"></div>
+        </div>
+        <div class="hero-visual" aria-label="����ͷ������˱��">
+          <div class="orbit orbit-one orbit-back" aria-hidden="true"></div><div class="orbit orbit-two orbit-back" aria-hidden="true"></div><div class="orbit orbit-one orbit-front" aria-hidden="true"></div><div class="orbit orbit-two orbit-front" aria-hidden="true"></div>
+          <div class="avatar-particles" aria-hidden="true">
+            <i class="avatar-particle"></i><i class="avatar-particle"></i><i class="avatar-particle"></i><i class="avatar-particle"></i>
+            <i class="avatar-particle"></i><i class="avatar-particle"></i><i class="avatar-particle"></i><i class="avatar-particle"></i>
+            <i class="avatar-particle"></i><i class="avatar-particle"></i><i class="avatar-particle"></i><i class="avatar-particle"></i>
+          </div>
+          <div class="portrait-card"><div class="portrait-glow"></div><img id="hero-avatar" alt="" /><span class="portrait-caption">making things slowly</span></div>
+          <div class="floating-note note-top"><span class="note-kicker" data-bind="hero.currentLabel">CURRENTLY</span><strong data-bind="hero.currentText">把网页做得更清楚</strong></div>
+          <div class="floating-note note-bottom"><span class="note-symbol">✦</span><span data-bind="hero.noteText">从零写下每一行</span></div>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="entry-title">
+        <div class="section-heading"><div><p class="section-kicker">START HERE</p><h2 id="entry-title">从这里开始逛</h2></div><p>把我最近在做的几件事，放在同一张地图上。</p></div>
+        <div class="entry-grid" id="entry-grid"></div>
+      </section>
+
+      <section class="section shell" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading section-heading-wide"><div><p class="section-kicker" data-bind="projects.eyebrow">SELECTED WORKS</p><h2 id="projects-title" data-bind="projects.title">正在做的项目</h2></div><p data-bind="projects.intro"></p></div>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+
+      <section class="section shell split-section" id="music" aria-labelledby="music-title">
+        <div class="music-art" aria-hidden="true"><div class="vinyl"><span></span></div><div class="music-lines"><i></i><i></i><i></i><i></i></div><div class="music-note">♪</div></div>
+        <div class="split-copy"><p class="section-kicker" data-bind="music.eyebrow">A SMALL SOUND CORNER</p><h2 id="music-title" data-bind="music.title">音乐，是另一种笔记</h2><p data-bind="music.description"></p><div class="track-card"><div class="track-cover">断</div><div class="track-info"><strong data-bind="music.trackTitle"></strong><span data-bind="music.trackMeta"></span></div><span class="track-time" data-bind="music.trackType"></span></div><a class="text-link" id="music-link" href="#">打开音乐页面 <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="section shell" id="notes" aria-labelledby="notes-title">
+        <div class="section-heading"><div><p class="section-kicker" data-bind="notes.eyebrow">FIELD NOTES</p><h2 id="notes-title" data-bind="notes.title">最近写下的东西</h2></div><p data-bind="notes.intro"></p></div>
+        <div class="notes-list" id="notes-list"></div>
+      </section>
+
+      <section class="section shell about-section" id="about" aria-labelledby="about-title">
+        <div class="about-intro"><p class="section-kicker" data-bind="about.eyebrow">ABOUT YORIN</p><h2 id="about-title" data-bind="about.title">还在路上，先把每一步记下来。</h2><p data-bind="about.description"></p><div class="contact-links" id="contact-links"></div></div>
+        <div class="learning-panel"><div class="learning-head"><span data-bind="about.panelTitle">学习进度</span><span data-bind="about.panelMeta">随时更新</span></div><div id="skills-list"></div><p class="learning-footnote" data-bind="about.footnote"></p></div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="shell footer-wrap"><span>© <span id="year"></span> <span data-bind="footer.copyright"></span></span><span data-bind="footer.note"></span><a href="#home">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
+    <div class="project-dialog" id="project-dialog" hidden>
+      <div class="project-dialog-backdrop" data-dialog-close></div>
+      <section class="project-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
+        <button class="project-dialog-close" type="button" data-dialog-close aria-label="关闭项目详情">×</button>
+        <div class="project-dialog-content">
+          <div class="project-dialog-cover" id="project-dialog-cover"></div>
+          <div class="project-dialog-copy">
+            <p class="section-kicker">PROJECT DETAIL</p>
+            <h2 id="project-dialog-title"></h2>
+            <p id="project-dialog-detail"></p>
+            <div class="project-dialog-gallery" id="project-dialog-gallery"></div>
+            <a class="text-link" id="project-dialog-link" href="#"></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="./site-config.js"></script><script src="./script.js"></script>
+  </body>
+</html>
+
+
