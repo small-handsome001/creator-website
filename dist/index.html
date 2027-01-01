@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="个人主页模板" />
     <meta name="theme-color" content="#f3f8f6" />
+    <link rel="icon" href="./assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <title>个人主页模板</title>
     <link rel="stylesheet" href="./styles.css" />
     <script>
@@ -48,6 +50,7 @@
       <section class="section shell" aria-labelledby="entry-title">
         <div class="section-heading"><div><p class="section-kicker">START HERE</p><h2 id="entry-title">从这里开始逛</h2></div><p>把我最近在做的几件事，放在同一张地图上。</p></div>
         <div class="entry-grid" id="entry-grid"></div>
+        <aside id="latest" aria-label="最新动态"><h3>最新动态</h3></aside>
       </section>
 
       <section class="section shell" id="projects" aria-labelledby="projects-title">
@@ -57,36 +60,484 @@
 
       <section class="section shell split-section" id="music" aria-labelledby="music-title">
         <div class="music-art" aria-hidden="true"><div class="vinyl"><span></span></div><div class="music-note">♪</div></div>
-        <div class="split-copy"><p class="section-kicker" data-bind="music.eyebrow">A SMALL SOUND CORNER</p><h2 id="music-title" data-bind="music.title">音乐，是另一种笔记</h2><p data-bind="music.description"></p><div class="track-card"><div class="track-cover">断</div><div class="track-info"><strong data-bind="music.trackTitle"></strong><span data-bind="music.trackMeta"></span></div><span class="track-time" data-bind="music.trackType"></span></div><a class="text-link" id="music-link" href="#">打开音乐页面 <span aria-hidden="true">↗</span></a></div>
+        <div class="split-copy"><p class="section-kicker" data-bind="music.eyebrow">A SMALL SOUND CORNER</p><h2 id="music-title" data-bind="music.title">音乐，是另一种笔记</h2><p data-bind="music.description"></p><div class="track-card"><div class="track-cover">断</div><div class="track-info"><strong data-bind="music.trackTitle"></strong><span data-bind="music.trackMeta"></span></div><span class="track-time" data-bind="music.trackType"></span></div>
+          <audio id="player" controls preload="metadata" hidden aria-label="断らなかった"></audio>
+          <p id="play-error" role="status" hidden>音频暂时无法播放，请从旧站收听。</p>
+          <a class="text-link" id="music-link" href="#">查看旧站音乐页 <span aria-hidden="true">↗</span></a></div>
       </section>
 
       <section class="section shell" id="notes" aria-labelledby="notes-title">
         <div class="section-heading"><div><p class="section-kicker" data-bind="notes.eyebrow">FIELD NOTES</p><h2 id="notes-title" data-bind="notes.title">最近写下的东西</h2></div><p data-bind="notes.intro"></p></div>
+        <div id="filters" role="group" aria-label="按标签筛选笔记"></div>
         <div class="notes-list" id="notes-list"></div>
       </section>
 
       <section class="section shell about-section" id="about" aria-labelledby="about-title">
-        <div class="about-intro"><p class="section-kicker" data-bind="about.eyebrow">ABOUT YORIN</p><h2 id="about-title" data-bind="about.title">还在路上，先把每一步记下来。</h2><p data-bind="about.description"></p><div class="contact-links" id="contact-links"></div></div>
-        <div class="learning-panel"><div class="learning-head"><span data-bind="about.panelTitle">学习进度</span><span data-bind="about.panelMeta">随时更新</span></div><div id="skills-list"></div><p class="learning-footnote" data-bind="about.footnote"></p></div>
+        <div class="about-intro"><p class="section-kicker" data-bind="about.eyebrow">ABOUT YORIN</p><h2 id="about-title" data-bind="about.title">还在路上，先把每一步记下来。</h2><p data-bind="about.description"></p><a class="text-link" href="#read/about">我的学习与创作 →</a><div class="contact-links" id="contact-links"></div></div>
+        <div class="learning-panel"><div class="learning-head"><span data-bind="about.panelTitle">学习进度</span><span data-bind="about.panelMeta">随时更新</span></div><div id="skills-list"></div><p class="learning-footnote" data-bind="about.footnote"></p><a class="text-link" href="#read/plans">学习记录与计划 →</a></div>
       </section>
     </main>
     <footer class="site-footer"><div class="shell footer-wrap"><span>© <span id="year"></span> <span data-bind="footer.copyright"></span></span><span data-bind="footer.note"></span><a href="#home">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
-    <div class="project-dialog" id="project-dialog" hidden>
-      <div class="project-dialog-backdrop" data-dialog-close></div>
-      <section class="project-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
-        <button class="project-dialog-close" type="button" data-dialog-close aria-label="关闭项目详情">×</button>
-        <div class="project-dialog-content">
-          <div class="project-dialog-cover" id="project-dialog-cover"></div>
-          <div class="project-dialog-copy">
-            <p class="section-kicker">PROJECT DETAIL</p>
-            <h2 id="project-dialog-title"></h2>
-            <p id="project-dialog-detail"></p>
-            <div class="project-dialog-gallery" id="project-dialog-gallery"></div>
-            <a class="text-link" id="project-dialog-link" href="#"></a>
-          </div>
-        </div>
-      </section>
-    </div>
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="reader-bar">
+        <span class="section-kicker" id="reader-kind"></span>
+        <button type="button" autofocus aria-label="关闭详情">×</button>
+      </div>
+      <div id="reader-body"></div>
+    </dialog>
+    <template id="read-ssh-key">
+    <article class="note-article">
+
+      <h1>服务器说「接受你的钥匙」，然后拒绝了我</h1>
+      <p class="meta">2026-10-18 · Git / SSH</p>
+
+      <p class="intro">
+        这是我目前见过最反直觉的报错：两句话摆在一起，前后矛盾。
+      </p>
+
+      <h2>现象</h2>
+
+      <p>配置 GitHub 的 SSH 密钥，公钥明明贴到网页上了，推送还是失败：</p>
+
+      <pre><code>$ ssh -vT git@github.com
+debug1: Offering public key: id_ed25519
+debug1: Server accepts key: id_ed25519        ← 服务器说：这把钥匙我认得
+git@github.com: Permission denied (publickey) ← 然后拒绝了我</code></pre>
+
+      <p>
+        如果公钥没配对，日志里根本不会出现 <code>Server accepts key</code>。
+        它出现了，说明 GitHub 那边匹配上了。<strong>那为什么还是被拒？</strong>
+      </p>
+
+      <h2>真正的含义</h2>
+
+      <p>SSH 登录不是「把钥匙递过去」就完事，而是三步：</p>
+
+      <ol>
+        <li>你的电脑说：「我有一把钥匙，指纹是 XXX」</li>
+        <li>服务器查自己的名单：「查到了，你证明一下你真有私钥」← 这就是 <code>Server accepts key</code></li>
+        <li>你的电脑用<strong>私钥</strong>签一段数据发回去 ← <strong>卡在这一步</strong></li>
+      </ol>
+
+      <p>
+        第 3 步失败了。失败的原因只有一个：<strong>私钥打不开</strong>。
+        而私钥打不开，最常见的原因是——它有密码，但程序没拿到密码。
+      </p>
+
+      <h2>根因：我给私钥设的密码是两个引号</h2>
+
+      <p>生成密钥时我写的是：</p>
+
+      <pre><code>ssh-keygen -t ed25519 -f id_ed25519 -N '""'</code></pre>
+
+      <p>
+        我以为 <code>-N '""'</code> 表示「不要密码」。
+        实际上 PowerShell 把这<strong>两个引号本身</strong>当成了字符串传进去，
+        于是私钥的密码变成了两个字符 <code>"</code> 和 <code>"</code>。
+      </p>
+
+      <p>
+        后面推送时程序拿不到这个密码，签名失败，于是出现了那个矛盾日志。
+      </p>
+
+      <h2>判据</h2>
+
+      <p>以后看到这个组合，直接怀疑私钥：</p>
+
+      <pre><code>Server accepts key  +  Permission denied (publickey)
+        ↓
+ 服务器认得公钥，但你的私钥签不了名
+        ↓
+ 查私钥有没有密码 / 文件是否损坏</code></pre>
+
+      <p>不用去改 GitHub 设置，不用重新贴公钥，不用换端口。那些都是浪费时间。</p>
+
+      <h2>验证方法</h2>
+
+      <p>生成完立刻跑这一行：</p>
+
+      <pre><code>ssh-keygen -y -f ~/.ssh/id_ed25519</code></pre>
+
+      <ul>
+        <li>直接打印出一串 <code>ssh-ed25519 AAAA...</code> → 没有密码，正常 ✅</li>
+        <li>光标停住、等你输入 → 有密码，后面一定会出事 ❌</li>
+      </ul>
+
+      <p>
+        这行命令的作用是「用私钥推导出公钥」。能推出来，说明私钥本身是完好的、不需要密码。
+      </p>
+
+      <h2>顺带一个问题：PowerShell 的空参数</h2>
+
+      <p>
+        PowerShell 调用外部程序时，<code>-N ""</code> 这种空字符串参数很容易被吞掉或者被当字面量。
+        稳妥写法是用 <code>cmd</code> 传：
+      </p>
+
+      <pre><code>cmd /c ssh-keygen -t ed25519 -C "邮箱" -f "路径" -N ""</code></pre>
+
+      <p>
+        这个问题不只影响 ssh-keygen。<strong>凡是「参数里有空字符串」的场景，在 Windows 上都值得检查一次</strong>。
+      </p>
+
+      <h2>结论</h2>
+
+      <p>
+        日志不会撒谎，但它说的话需要翻译。
+        <code>Server accepts key</code> 不是「成功」，它只是「我看好你的钥匙，你还没证明它是你的」。
+      </p>
+
+      <p>
+        现在我的推送是这样：
+      </p>
+
+      <pre><code>$ git push
+To github.com:small-handsome001/mysite.git
+   90cba40..334933f  main -> main
+耗时 4.8 秒，没有输入任何密码</code></pre>
+
+    </article>
+    </template>
+    <template id="read-css-specificity">
+    <article class="note-article">
+
+      <h1>写了 width: 120px 却不生效：CSS 优先级的第一课</h1>
+      <p class="meta">2026-10-13 · CSS</p>
+
+      <p class="intro">
+        同一个文件里，我明明写了 <code>width: 120px</code>，浏览器就是不认。
+        折腾了二十分钟才发现，是另一条我以为不相关的规则赢了我。
+      </p>
+
+      <h2>现象</h2>
+
+      <p>我的样式表里同时有这两条：</p>
+
+      <pre><code>.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+img.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 20%;
+}</code></pre>
+
+      <p>HTML 是 <code>&lt;img class="avatar" src="..." /&gt;</code>。</p>
+
+      <p>我盯着 <code>.avatar</code> 那一条看，心想「明明写的 120px」。实际渲染出来是 200px。</p>
+
+      <h2>原因：不是顺序，是权重</h2>
+
+      <p>CSS 比较「谁的规则更具体」，不是「谁写在后面」。你这张图有 class，也是 img 标签，所以：</p>
+
+      <table class="simple-table">
+        <tr><th>选择器</th><th>标签</th><th>class</th><th>id</th><th>合计</th></tr>
+        <tr><td><code>.avatar</code></td><td>0</td><td>1</td><td>0</td><td>0-1-0</td></tr>
+        <tr><td><code>img.avatar</code></td><td>1</td><td>1</td><td>0</td><td><strong>1-1-0</strong></td></tr>
+      </table>
+
+      <p>
+        <code>img.avatar</code> 多了一个标签，所以它更具体、权重更高，赢。
+        跟它们谁先写、谁后写没有关系（权重相同时才比先后）。
+      </p>
+
+      <p>
+        <strong>这也解释了我之前的一个困惑</strong>：为什么 CSS 文件里写在前面的规则有时候会覆盖后面的。
+        因为覆盖看的是权重，顺序只在打平时才起作用。
+      </p>
+
+      <h2>怎么一眼看出来</h2>
+
+      <p>F12 → Elements → 点中元素 → 右侧 Styles 面板：</p>
+
+      <pre><code>img.avatar {          ← 生效的，正常显示
+  width: 200px;
+}
+
+.avatar {             ← 被划掉的（划一条横线）
+  width: 120px;       ← 说明它输给了别人
+}</code></pre>
+
+      <p>
+        <strong>被划掉的那条就是输掉的规则。</strong>
+        这个划线功能我一开始以为只是装饰，其实它直接告诉你「谁赢了」。
+      </p>
+
+      <h2>解决办法</h2>
+
+      <p>有两条路，我选了第一条：</p>
+
+      <h3>1. 统一选择器（推荐）</h3>
+      <p>
+        这两条规则本来就是我不同时候写的，重复了。
+        删掉 <code>img.avatar</code>，只留 <code>.avatar</code>，世界清净。
+      </p>
+
+      <h3>2. 用 !important（不推荐）</h3>
+
+      <pre><code>.avatar {
+  width: 120px !important;   /* 能生效，但它会破坏权重逻辑 */
+}</code></pre>
+
+      <p>
+        <code>!important</code> 相当于「我说了算，别管权重」。
+        它确实能救急，但下次你想覆盖它，就得再加一个 <code>!important</code>。
+        用一个换一个，最后整个样式表谁也说不出哪条在生效。
+      </p>
+
+      <h2>我现在的习惯</h2>
+
+      <p>
+        同一个元素在样式表里<strong>只应该有一条主规则</strong>。
+        两条规则管同一个东西，八成是我在某个时刻忘了之前写过。
+      </p>
+
+      <p>
+        遇到「样式没生效」，先别改代码，先按 F12 看那条划线——
+        <strong>它比我的记忆可靠。</strong>
+      </p>
+
+    </article>
+    </template>
+    <template id="read-images">
+    <article class="note-article">
+
+      <h1>网页上的图片，我一次踩了三个坑</h1>
+      <p class="meta">2026-10-11 · HTML</p>
+
+      <p class="intro">三个都不算难，但每个都让我花了半小时以上。</p>
+
+      <h2>坑一：把 &lt;img&gt; 写进了 &lt;head&gt;</h2>
+
+      <p>页面打开一片空白，图片跑到最上面，其他内容被挤到下面去。</p>
+
+      <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;img src="assets/img/avatar.jpg" /&gt;   ← 错在这里
+&lt;/head&gt;</code></pre>
+
+      <p>
+        <strong>原因</strong>：<code>&lt;head&gt;</code> 里只放「给浏览器看的信息」——
+        编码、标题、样式表链接。凡是<strong>要显示出来的东西</strong>，
+        都得放在 <code>&lt;body&gt;</code> 里。
+        <code>&lt;img&gt;</code> 是显示出来的东西，所以它属于 body。
+      </p>
+
+      <p>
+        <strong>怎么快速发现</strong>：F12 打开 Elements 面板，看图片节点在哪个父节点下面。
+        它长在 <code>&lt;head&gt;</code> 里就是错的。
+      </p>
+
+      <h2>坑二：文件名写了两个 .mp3</h2>
+
+      <p>
+        音频播放器一直是灰的，点播放没反应。
+        打开 F12 的 Network 面板，看到请求的是：
+      </p>
+
+      <pre><code>track-01.mp3.mp3    404 Not Found</code></pre>
+
+      <p>
+        我在资源管理器里把文件改成了 <code>track-01.mp3.mp3</code>，
+        因为我以为「重命名」要把扩展名也一起打上去，结果 Windows 默认隐藏扩展名，
+        我打的那一次扩展名是<strong>多出来的第二次</strong>。
+      </p>
+
+      <p>
+        <strong>教训</strong>：404 永远先去 Network 面板看<strong>实际请求的路径</strong>，
+        不要在代码里瞎改。<code>href</code> 写错一个字母，表现和「文件不存在」一模一样。
+      </p>
+
+      <h2>坑三：一张没有 class 的图片，把卡片撑爆了</h2>
+
+      <p>音乐页那张头像塞进了一个圆角小卡片里，结果卡片被撑得比整屏还高。</p>
+
+      <pre><code>.card {
+  padding: 20px 24px;
+  border-radius: 12px;
+}
+
+/* 图片没有任何宽度限制，就按原始尺寸 720×1162 硬渲染 */</code></pre>
+
+      <p>
+        <strong>原因</strong>：图片不写 <code>width</code>，就按它的<strong>真实像素</strong>显示。
+        原图 720 像素宽，比卡片还宽，卡片自然被撑开。
+      </p>
+
+      <pre><code>img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+
+      <p>
+        这三行是我现在所有网站的默认配置：<strong>图片永远不许超出容器</strong>。
+        它比给每张图单独设宽度可靠得多。
+      </p>
+
+      <h2>三个坑的共同点</h2>
+
+      <p>
+        它们都不是「语法写错」，语法完全合法，浏览器不会报错。
+        <strong>网页的很多错误是沉默的</strong>——页面照样打开，只是长得不对。
+      </p>
+
+      <p>
+        所以从这一课开始，我的习惯改成：<strong>任何「不对劲」都先按 F12</strong>，
+        看 Elements 和 Network 两块面板。肉眼调试是猜，看面板是证据。
+      </p>
+
+    </article>
+    </template>
+    <template id="read-talkify"><article>
+      <h1>Talkify — SynthV 说话腔插件</h1>
+      <p>
+        Synthesizer V 的侧边栏脚本：把一句台词铺成「说话腔」的音符，或者把已有音符改造成说话质感，
+        用自带的 rap 模式发声，给术力口歌曲里的对白用。
+        包含句子→新建音符、台词铺到选中音符、音高模式、语气预设，处理了 SynthV 2.x 面板脚本必须纯 ASCII
+        这个坑（中文全部转成 Lua 字节转义，运行时字节不变）。
+      </p>
+      <p class="meta">Lua / Python · SynthV Studio 2 Pro (2.1.2+) · 2026.11 · v0.2-alpha</p>
+      <p>
+        <a href="https://github.com/small-handsome001/talkify">源码与说明</a>
+      </p>
+        </article></template>
+    <template id="read-site"><article>
+      <h1>这个网站</h1>
+      <p>
+        从零手写，没有框架、没有模板、没有复制粘贴整页代码。
+        四个页面加一个音频播放器，目的是把「浏览器到底怎么工作」这件事弄明白：
+        服务器怎么响应、CSS 怎么排版、Git 怎么记录、Pages 怎么发布。
+      </p>
+      <p class="meta">HTML / CSS / Git · 2026.10 · 进行中</p>
+      <p>
+        <a href="https://small-handsome001.github.io/mysite/">线上地址</a> ·
+        <a href="https://github.com/small-handsome001/mysite">源码</a>
+      </p>
+        </article></template>
+    <template id="read-rank-project"><article>
+      <h1>起点月票榜抓取</h1>
+      <p>
+        爬起点月票榜前 20 名。难点不是抓网页，是月票数字被字体加密了——
+        页面里的文字是乱码，得把 woff 字体下载下来，读它的字符映射，
+        才能还原成真实数字。
+      </p>
+      <p class="meta">Python · requests / lxml / fontTools · 2026.10 · 完成</p>
+      <p>
+        <a href="#read/rank">看抓到的榜单</a> ·
+        <a href="https://github.com/small-handsome001/mysite/blob/main/tools/qidian_rank.py">源码</a>
+      </p>
+        </article></template>
+    <template id="read-midi"><article>
+      <h1>MIDI 批处理工具</h1>
+      <p>
+        一条命令统计整个目录的曲子时长、轨道数、音符数、音域；再一条命令批量移调。
+        写它是因为手改太蠢。做的时候踩到两个坑：鼓轨不能跟着移调
+        （第 10 通道的音符编号代表「哪个鼓」），音符越界会写出非法文件。
+      </p>
+      <p class="meta">Python · mido · 2026.10 · 完成</p>
+      <p>
+        <a href="https://github.com/small-handsome001/mysite/blob/main/projects/midi-tool/README.md">说明文档</a> ·
+        <a href="https://github.com/small-handsome001/mysite/blob/main/projects/midi-tool/midi_tool.py">源码</a>
+      </p>
+        </article></template>
+    <template id="read-about"><article><h1>关于幽林</h1>
+    <p class="intro">
+      计算机科学与技术专业，大一。这个站是我第一个做完的「项目」——
+      不是作业，是我自己想起来要做的东西。
+    </p>
+
+    <h2>我在做什么</h2>
+
+    <article class="card">
+      <h3>学基础，也做东西</h3>
+      <p>
+        Python 是主要工具：从语法学到爬虫，够用来自动化重复劳动。
+        网页开发是 2026 年 10 月才开始的，因为这个站。
+        C++ 还没开始学，先记在这，不装成已经在学。
+      </p>
+      <p class="meta">在读 · 2026</p>
+    </article>
+
+    <article class="card">
+      <h3>作曲 / MIDI</h3>
+      <p>
+        写原创曲子，用 MIDI 编曲。这是长期的事，不接单，也不当副业。
+        做音乐和写代码有点像：都是把一个模糊的想法，一点点拆成能跑起来的东西。
+      </p>
+      <p class="meta">长期</p>
+    </article>
+
+    <h2>我怎么学</h2>
+
+    <p>
+      项目驱动。每学一个知识点，就落到这个站上——看得见才算学会。
+      学不懂的时候不硬扛，先把最小的能跑版本做出来，再回头补原理。
+    </p>
+
+    <p>
+      写错的东西都记下来。同样的错不犯第二次，比多学一个知识点更值钱。
+    </p>
+
+    <h2>这个站</h2>
+
+    <article class="card">
+      <h3>纯手写，没有框架</h3>
+      <p>
+        没有框架、没有模板、没有复制粘贴整页代码。
+        目的是把「浏览器到底怎么工作」弄明白：服务器怎么响应、CSS 怎么排版、
+        Git 怎么记录、Pages 怎么发布。
+      </p>
+      <p class="meta">HTML / CSS / JS / Git · 2026.10 · 进行中</p>
+      <p>
+        <a href="https://small-handsome001.github.io/mysite/">线上地址</a> ·
+        <a href="https://github.com/small-handsome001/mysite">源码</a>
+      </p>
+    </article>
+
+    </article></template>
+    <template id="read-plans"><article><h1>在学的东西</h1>
+    <p class="intro">还没到能叫「项目」的程度，先摆在这，等它长大。</p>
+
+    <article class="card">
+      <h3>Python</h3>
+      <p>语法学完，在学爬虫（第 3 阶段）。现在能写小工具：批量处理文件、抓网页、解析 MIDI。</p>
+      <p class="meta">在读</p>
+    </article>
+
+    <article class="card">
+      <h3>Web 前端</h3>
+      <p>就是你现在看的这个站。HTML 学完骨架，CSS 学到布局和响应式，JS 到 DOM 与数据渲染。</p>
+      <p class="meta">在读</p>
+    </article>
+
+    <article class="card">
+      <h3>C++</h3>
+      <p>还没开始。写在这，是因为它迟早要学，也是唯一一门能让我真正受挫的语言。</p>
+      <p class="meta">未开始</p>
+    </article>
+
+    <h2>接下来的计划</h2>
+    <p class="intro">计划不算成绩，写在这防止自己忘。</p>
+
+    <article class="card">
+      <h3>MIDI 工具的网页版</h3>
+      <p>
+        把已经能跑的命令行工具搬到浏览器：拖入 .mid 文件，当场显示统计。
+        不需要服务器，纯前端解析二进制。
+      </p>
+      <p class="meta">计划中 · 未开始</p>
+    </article>
+
+    <article class="card">
+      <h3>开始学 C++</h3>
+      <p>不追求功能多，要求是：能编译、别人能跑、我能讲清楚每一行为什么这么写。</p>
+      <p class="meta">计划中 · 未开始</p>
+    </article>
+
+  </article></template>
     <script src="./site-config.js"></script><script src="./script.js"></script>
   </body>
 </html>
