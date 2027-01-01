@@ -1,5 +1,7 @@
 # creator-website
 
+**[打开幽林的个人网站](https://small-handsome001.github.io/creator-website/)**
+
 A reusable personal website template for creators.
 
 这是一个适合个人主页、作品集和创作者展示页的静态网站模板。当前示例内容保留了幽林原个人网站中的项目、音乐和笔记信息，后续交付客户时可以只修改配置文件，不需要重写页面结构。
