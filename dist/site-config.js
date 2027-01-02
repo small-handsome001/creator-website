@@ -30,9 +30,22 @@ window.SITE_CONFIG = {
   ],
   projects: {
     eyebrow: "SELECTED WORKS",
-    title: "正在做的项目",
+    title: "我的项目",
     intro: "每一个项目都不大，但都让我更懂一点“做出来”是什么感觉。",
     items: [
+      {
+        number: "00", featured: true, visualClass: "visual-astra-daily", visualText: "ASTRA Daily",
+        status: "正式发布 · v0.3.1", statusClass: "status-building", tech: "Web / Android",
+        title: "ASTRA Daily — 每日计划",
+        description: "从经常忘记学校签到的小麻烦出发，借助 AI 开发的轻量每日任务工具。支持签到提醒、重要日期、完成反馈、自定义背景与日夜主题。由我负责需求设计和实际验收，让它真正服务于日常生活。",
+        preview: { desktop: "./assets/astra-daily/v031-desktop-light.png", mobile: "./assets/astra-daily/v031-mobile-dark.png", mobileLight: "./assets/astra-daily/v031-mobile-light.png" },
+        linkLabel: "查看项目介绍", link: "https://small-handsome001.github.io/astra-daily/preview.html?v=031-new",
+        extraLinks: [
+          { label: "在线体验", href: "https://small-handsome001.github.io/astra-daily/" },
+          { label: "GitHub 源码", href: "https://github.com/small-handsome001/astra-daily" },
+          { label: "下载 APK", href: "https://github.com/small-handsome001/astra-daily/releases/download/android-v0.3.1/astra-daily.apk" }
+        ]
+      },
       { number: "01", visualClass: "visual-talkify", visualText: "talkify", status: "进行中", statusClass: "status-alpha", tech: "Lua / Python", title: "Talkify — SynthV 说话腔插件", description: "把一句台词铺成有语气的音符，也可以把已有音符改造成更像说话的质感，为术力口歌曲里的对白增加一点表情。", linkLabel: "查看源码与说明", link: "https://github.com/small-handsome001/talkify" },
       { number: "02", visualClass: "visual-site", visualText: "</>", status: "持续更新", statusClass: "status-building", tech: "HTML / CSS / Git", title: "这个网站", description: "从零手写的个人站。用它理解浏览器、排版、Git 和 Pages，也把自己的学习轨迹留下来。", linkLabel: "查看项目仓库", link: "https://github.com/small-handsome001/mysite" },
       { number: "03", visualClass: "visual-rank", visualText: "20", status: "已完成", statusClass: "status-done", tech: "Python", title: "起点月票榜抓取", description: "抓取月票榜前 20 名，处理页面字体加密，把乱码重新还原成能读懂的数字。", linkLabel: "查看抓到的榜单", link: "https://small-handsome001.github.io/mysite/rank.html" },

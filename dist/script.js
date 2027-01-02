@@ -48,8 +48,34 @@ function renderProjects() {
   (config.projects?.items || []).forEach((project) => {
     const card = createElement("article", "project-card");
     const visual = createElement("div", "project-visual " + (project.visualClass || ""));
-    visual.append(createElement("span", "", project.number));
-    visual.append(createElement("i", "", project.visualText));
+    if (project.featured) card.classList.add("project-featured");
+    if (project.preview?.desktop && project.preview?.mobile) {
+      visual.classList.add("project-preview");
+      const desktop = createElement("img", "project-preview-desktop");
+      desktop.src = project.preview.desktop;
+      desktop.alt = project.title + "的电脑端实际界面";
+      desktop.width = 1440; desktop.height = 900;
+      desktop.loading = "lazy";
+      const mobile = createElement("img", "project-preview-mobile");
+      mobile.src = project.preview.mobile;
+      mobile.alt = project.title + "的手机端实际界面";
+      mobile.width = 390; mobile.height = 844;
+      mobile.loading = "lazy";
+      visual.append(desktop);
+      if (project.preview.mobileLight) {
+        visual.classList.add("project-preview-pair");
+        const mobileLight = createElement("img", "project-preview-mobile-light");
+        mobileLight.src = project.preview.mobileLight;
+        mobileLight.alt = project.title + "手机端日间主题";
+        mobileLight.width = 390; mobileLight.height = 844;
+        mobileLight.loading = "lazy";
+        visual.append(mobileLight);
+      }
+      visual.append(mobile);
+    } else {
+      visual.append(createElement("span", "", project.number));
+      visual.append(createElement("i", "", project.visualText));
+    }
     card.append(visual);
     const body = createElement("div", "project-body");
     const head = createElement("div", "project-head");
@@ -60,7 +86,19 @@ function renderProjects() {
     body.append(createElement("p", "", project.description));
     const link = createElement("a", "", project.linkLabel);
     setExternalLink(link, project.link);
-    body.append(link);
+    if (project.extraLinks?.length) {
+      const actions = createElement("div", "project-actions");
+      link.classList.add("project-primary-link");
+      actions.append(link);
+      project.extraLinks.forEach((action) => {
+        const extra = createElement("a", "project-secondary-link", action.label);
+        setExternalLink(extra, action.href);
+        actions.append(extra);
+      });
+      body.append(actions);
+    } else {
+      body.append(link);
+    }
     card.append(body);
     target.append(card);
   });
